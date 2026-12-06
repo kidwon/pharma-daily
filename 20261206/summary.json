@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-06",
+  "generated_at": "2026-12-06T09:51:56.356246",
+  "theme": "minimal",
+  "total_items": 76,
+  "files": {
+    "markdown": "docs/20261206/daily.md",
+    "html": "docs/20261206/index.html",
+    "directory": "docs/20261206"
+  },
+  "analysis": {
+    "overview": "2026-12-06 共获取 76 条制药行业新闻，涵盖 4 个类别。",
+    "top_news": [
+      {
+        "index": 1,
+        "title": "STAT+: FDA approves first drug for CNS lymphoma",
+        "importance": 5,
+        "reason": "来自 STAT News - Pharma",
+        "category": "综合"
+      },
+      {
+        "index": 2,
+        "title": "Roche’s Gazyva expands autoimmune reach with FDA approval in systemic lupus",
+        "importance": 4,
+        "reason": "来自 FiercePharma",
+        "category": "综合"
+      },
+      {
+        "index": 3,
+        "title": "Incyte, after 1st povorcitinib nod in Europe, takes ph. 3 prurigo nodularis win to FDA",
+        "importance": 4,
+        "reason": "来自 FiercePharma",
+        "category": "综合"
+      },
+      {
+        "index": 4,
+        "title": "STAT+: Roche wins FDA approval for Gazyva to treat the most common form of lupus",
+        "importance": 4,
+        "reason": "来自 STAT News - Pharma",
+        "category": "综合"
+      },
+      {
+        "index": 5,
+        "title": "Fierce Pharma Asia—Ivonescimab’s landmark win; Bayer’s $3.3B Hansoh ADC deal; Ono’s Alzheimer’s flop",
+        "importance": 3,
+        "reason": "来自 FiercePharma",
+        "category": "综合"
+      }
+    ],
+    "category_summary": {
+      "综合": "共 38 条新闻",
+      "监管审批": "共 20 条新闻",
+      "商业动态": "共 8 条新闻",
+      "新药研发": "共 10 条新闻"
+    },
+    "tomorrow_watch": "请关注各类临床试验数据更新和监管审批进展。"
+  }
+}
