@@ -1,0 +1,1628 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>制药日报 - 2026-12-09</title>
+    <style>
+        :root, [data-theme="minimal"] {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f5f5f7;
+            --text-primary: #1d1d1f;
+            --text-secondary: #86868b;
+            --accent: #0071e3;
+            --accent-hover: #0077ed;
+            --border: #d2d2d7;
+            --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            --header-bg: transparent;
+            --header-text: var(--text-primary);
+        }
+
+        [data-theme="pharma-blue"] {
+            --bg-primary: #f0f4f8;
+            --bg-secondary: #ffffff;
+            --text-primary: #2d3748;
+            --text-secondary: #718096;
+            --accent: #2b6cb0;
+            --accent-hover: #2c5282;
+            --border: #e2e8f0;
+            --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --header-bg: linear-gradient(135deg, #1a365d 0%, #2b6cb0 100%);
+            --header-text: #ffffff;
+        }
+
+        [data-theme="warm"] {
+            --bg-primary: #faf8f5;
+            --bg-secondary: #ffffff;
+            --text-primary: #451a03;
+            --text-secondary: #78716c;
+            --accent: #d97706;
+            --accent-hover: #b45309;
+            --border: #e7e5e4;
+            --card-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+            --header-bg: transparent;
+            --header-text: var(--text-primary);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 0 22px;
+        }
+
+        /* Header */
+        header {
+            padding: 80px 0 60px;
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        h1 {
+            font-size: 48px;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            font-size: 21px;
+            color: var(--text-secondary);
+            font-weight: 400;
+        }
+
+        /* Stats */
+        .stats-bar {
+            display: flex;
+            justify-content: center;
+            gap: 48px;
+            padding: 32px 0;
+            margin: 40px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+
+        /* Analysis Section */
+        .analysis {
+            background: var(--bg-secondary);
+            border-radius: 18px;
+            padding: 32px;
+            margin-bottom: 48px;
+        }
+
+        .analysis h2 {
+            font-size: 24px;
+            margin-bottom: 16px;
+        }
+
+        .analysis-content {
+            font-size: 17px;
+            line-height: 1.7;
+            color: var(--text-secondary);
+        }
+
+        /* Category Section */
+        .category {
+            margin-bottom: 56px;
+        }
+
+        .category-header {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            margin-bottom: 24px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .category-title {
+            font-size: 28px;
+            font-weight: 600;
+        }
+
+        .category-title-en {
+            font-size: 17px;
+            color: var(--text-secondary);
+            font-weight: 400;
+        }
+
+        .category-count {
+            background: var(--bg-secondary);
+            color: var(--text-secondary);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            margin-left: auto;
+        }
+
+        /* News Card */
+        .news-card {
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 28px;
+            margin-bottom: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .news-card:hover {
+            box-shadow: var(--card-shadow);
+            transform: translateY(-2px);
+        }
+
+        .news-card h3 {
+            font-size: 21px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .news-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 16px;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .news-source {
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        .news-importance {
+            letter-spacing: 2px;
+        }
+
+        .news-summary {
+            font-size: 17px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        .news-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 17px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .news-link:hover {
+            color: var(--accent-hover);
+        }
+
+        .news-link::after {
+            content: "→";
+            transition: transform 0.2s;
+        }
+
+        .news-link:hover::after {
+            transform: translateX(4px);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 48px 0;
+            color: var(--text-secondary);
+            font-size: 14px;
+            border-top: 1px solid var(--border);
+            margin-top: 48px;
+        }
+
+        footer p {
+            margin-bottom: 8px;
+        }
+
+        /* Language Flag */
+        .lang-flag {
+            font-size: 16px;
+            margin-right: 8px;
+        }
+
+        /* Date Filter */
+        .date-filter {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 32px;
+        }
+
+        .date-btn {
+            padding: 8px 16px;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            background: var(--bg-primary);
+            color: var(--text-secondary);
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 70px;
+        }
+
+        .date-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .date-btn.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: white;
+        }
+
+        .date-btn.weekend {
+            background: var(--bg-secondary);
+        }
+
+        .date-btn.weekend.active {
+            background: var(--accent);
+        }
+
+        .date-btn .weekday {
+            font-size: 12px;
+            opacity: 0.8;
+        }
+
+        .date-btn .date-display {
+            font-weight: 500;
+        }
+
+        .filter-count {
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin-bottom: 24px;
+        }
+
+        .news-card.hidden {
+            display: none;
+        }
+
+        /* Theme Switcher */
+        .theme-switcher {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            gap: 8px;
+            background: var(--bg-secondary);
+            padding: 8px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+        }
+
+        .theme-btn {
+            width: 32px;
+            height: 32px;
+            border: 2px solid transparent;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+        }
+
+        .theme-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .theme-btn.active {
+            border-color: var(--accent);
+        }
+
+        .theme-btn[data-theme="minimal"] {
+            background: linear-gradient(135deg, #ffffff 50%, #0071e3 50%);
+        }
+
+        .theme-btn[data-theme="pharma-blue"] {
+            background: linear-gradient(135deg, #1a365d 50%, #2b6cb0 50%);
+        }
+
+        .theme-btn[data-theme="warm"] {
+            background: linear-gradient(135deg, #faf8f5 50%, #d97706 50%);
+        }
+
+        /* Responsive */
+        @media (max-width: 734px) {
+            header {
+                padding: 48px 0 40px;
+            }
+
+            h1 {
+                font-size: 32px;
+            }
+
+            .subtitle {
+                font-size: 17px;
+            }
+
+            .stats-bar {
+                gap: 24px;
+            }
+
+            .stat-value {
+                font-size: 24px;
+            }
+
+            .category-title {
+                font-size: 24px;
+            }
+
+            .news-card {
+                padding: 20px;
+            }
+
+            .news-card h3 {
+                font-size: 19px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Theme Switcher -->
+    <div class="theme-switcher">
+        <button class="theme-btn active" data-theme="minimal" title="简约白"></button>
+        <button class="theme-btn" data-theme="pharma-blue" title="医药蓝"></button>
+        <button class="theme-btn" data-theme="warm" title="暖色调"></button>
+    </div>
+
+    <div class="container">
+        <header>
+            <div class="logo">💊</div>
+            <h1>制药日报</h1>
+            <p class="subtitle">Pharma Daily · 2026-12-09 <span style="font-size: 14px; opacity: 0.7;">(US Eastern / EST)</span></p>
+        </header>
+
+        <div class="stats-bar">
+            <div class="stat">
+                <div class="stat-value">58</div>
+                <div class="stat-label">新闻总数</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">4</div>
+                <div class="stat-label">类别数</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">2026-12-09 14:13</div>
+                <div class="stat-label">更新时间</div>
+            </div>
+        </div>
+
+        <!-- Date Filter -->
+        <div class="date-filter">
+            <button class="date-btn active" data-filter="all">
+                <span class="weekday">全部</span>
+                <span class="date-display">All</span>
+            </button>
+            
+            <button class="date-btn " data-filter="2026-12-03">
+                <span class="weekday">周四</span>
+                <span class="date-display">12/03</span>
+            </button>
+            
+            <button class="date-btn " data-filter="2026-12-04">
+                <span class="weekday">周五</span>
+                <span class="date-display">12/04</span>
+            </button>
+            
+            <button class="date-btn weekend" data-filter="2026-12-05">
+                <span class="weekday">周六</span>
+                <span class="date-display">12/05</span>
+            </button>
+            
+            <button class="date-btn weekend" data-filter="2026-12-06">
+                <span class="weekday">周日</span>
+                <span class="date-display">12/06</span>
+            </button>
+            
+            <button class="date-btn " data-filter="2026-12-07">
+                <span class="weekday">周一</span>
+                <span class="date-display">12/07</span>
+            </button>
+            
+            <button class="date-btn " data-filter="2026-12-08">
+                <span class="weekday">周二</span>
+                <span class="date-display">12/08</span>
+            </button>
+            
+            <button class="date-btn " data-filter="2026-12-09">
+                <span class="weekday">周三</span>
+                <span class="date-display">12/09</span>
+            </button>
+            
+        </div>
+        <div class="filter-count" id="filterCount"></div>
+
+        
+        <section class="analysis">
+            <h2>📊 今日概览</h2>
+            <div class="analysis-content">
+                <h3>📊 AI 智能分析</h3>
+<h4>今日概览</h4>
+<p>2026-12-09 共获取 58 条制药行业新闻，涵盖 4 个类别。</p>
+<h4>🔥 重点新闻</h4>
+<p><strong>1. STAT+: FDA approves first drug for CNS lymphoma</strong> ⭐⭐⭐⭐⭐<br>
+   - 类别: 综合<br>
+   - 来自 STAT News - Pharma</p>
+<p><strong>2. Roche to acquire multiple sclerosis drugmaker Progentos in potentially billion-dollar-plus deal</strong> ⭐⭐⭐⭐<br>
+   - 类别: 新药研发<br>
+   - 来自 BioPharma Dive</p>
+<p><strong>3. FDA demands safeguards before approving Cogent drug for rare disease</strong> ⭐⭐⭐⭐<br>
+   - 类别: 新药研发<br>
+   - 来自 BioPharma Dive</p>
+<p><strong>4. STAT+: Roche wins FDA approval for Gazyva to treat the most common form of lupus</strong> ⭐⭐⭐⭐<br>
+   - 类别: 综合<br>
+   - 来自 STAT News - Pharma</p>
+<p><strong>5. STAT+: Pharmalittle: We’re reading about a Biogen drug’s mixed results, FDA approval of higher-dose Ozempic, and more</strong> ⭐⭐⭐<br>
+   - 类别: 综合<br>
+   - 来自 STAT News - Pharma</p>
+<h4>📁 分类摘要</h4>
+<p><strong>综合</strong> (): 共 18 条新闻<br>
+<strong>新药研发</strong> (Drug R&D): 共 10 条新闻<br>
+<strong>商业动态</strong> (Business/M&A): 共 10 条新闻<br>
+<strong>监管审批</strong> (Regulatory): 共 20 条新闻</p>
+<h4>🔮 明日关注</h4>
+<p>请关注各类临床试验数据更新和监管审批进展。</p>
+            </div>
+        </section>
+        
+
+        <main>
+            
+            <section class="category">
+                <div class="category-header">
+                    <h2 class="category-title">综合</h2>
+                    <span class="category-title-en"></span>
+                    <span class="category-count">18 条</span>
+                </div>
+
+                
+                <article class="news-card" data-date="2026-12-04">
+                    <h3>
+                        <span class="lang-flag">🇺🇸</span>
+                        STAT+: FDA approves first drug for CNS lymphoma
+                    </h3>
+                    <div class="news-meta">
+                        <span class="news-source">STAT News - Pharma</span>
+                        <span class="news-date">2026-12-04 17:17</span>
+                        
+                        <span class="news-importance">⭐⭐⭐⭐⭐</span>
+                        
+                    </div>
+                    
+                    <p class="news-summary">The FDA has approved the first drug specifically used to treat primary central nervous system lymphoma — a rare, aggressive cancer.</p>
+                    
+                    <a href="https://www.statnews.com/2026/12/04/biotech-news-fda-approves-first-drug-for-cns-lymphoma/?utm_campaign=rss" target="_blank" rel="noopener" class="news-link">阅读原文</a>
+                </article>
+                
+                <article class="news-card" data-date="2026-12-04">
+                    <h3>
+                        <span class="lang-flag">🇺🇸</span>
+                        STAT+: Roche wins FDA approval for Gazyva to treat the most common form of lupus
+                    </h3>
+                    <div class="news-meta">
+                        <span class="news-source">STAT News - Pharma</span>
+                        <span class="news-date">2026-12-04 17:11</span>
+                        
+                        <span class="news-importance">⭐⭐⭐⭐</span>
+                        
+                    </div>
+                    
+                    <p class="news-summary">The FDA approved a Roche treatment for the most common form of lupus that is being targeted by a number of pharma giants.</p>
+                    
+                    <a href="https://www.statnews.com/2026/12/04/fda-approval-roche-gazyva-new-treatment-lupus-sle/?utm_campaign=rss" target="_blank" rel="noopener" class="news-link">阅读原文</a>
+                </article>
+                
+                <article class="news-card" data-date="2026-12-03">
+                    <h3>
+                        <span class="lang-flag">🇺🇸</span>
+                        STAT+: Pharmalittle: We’re reading about a Biogen drug’s mixed results, FDA approval of higher-dose Ozempic, and more
+                    </h3>
+                    <div class="news-meta">
+                        <span class="news-source">STAT News - Pharma</span>
+                        <span class="news-date">2026-12-03 14:19</span>
+                        
+                        <span class="news-importance">⭐⭐⭐</span>
+                        
+                    </div>
+                    
+                    <p class="news-summary">Biogen reported mixed outcomes from late-stage clinical trials evaluating an immunology drug seen as one of its most important growth drivers</p>
+                    
+                    <a href="https://www.statnews.com/pharmalot/2026/12/03/biogen-lupus-studies-mixed-results-trump-drug-rebate-pilot/?utm_campaign=rss" target="_blank" rel="noopener" class="news-link">阅读原文</a>
+                </article>
+                
+                <article class="news-card" data-date="2026-12-04">
+                    <h3>
+                        <span class="lang-flag">🇺🇸</span>
+                        STAT+: Pharmalittle: We’re reading about a cyberattack at Roche, FDA scrutiny of mRNA vaccines, and more
+                    </h3>
+                    <div class="news-meta">
+                        <span class="news-source">STAT News - Pharma</span>
+                        <span class="news-date">2026-12-04 14:32</span>
+                        
+                        <span class="news-importance">⭐⭐</span>
+                        
+                    </div>
+                    
+                    <p class="news-summary">Roche activated its incident response procedures after the company became the latest firm to be ‌hit by a possible cyberattack</p>
+                    
+                    <a href="https://www.statnews.com/pharmalot/2026/12/04/roche-cyberattack-fda-scrutiny-of-mrna-vaccines/?utm_campaign=rss" target="_blank" rel="noopener" class="news-link">阅读原文</a>
+                </article>
+                
+                <article class="news-card" data-date="2026-12-02">
+                    <h3>
+                        <span class="lang-flag">🇺🇸</span>
+                        STAT+: Pharmalittle: We’re reading about mixed results for an AbbVie drug, Capricor challenging the FDA, and more
+                    </h3>
+                    <div class="news-meta">
+                        <span class="news-source">STAT News - Pharma</span>
+                        <span class="news-date">2026-12-02 14:14</span>
+                        
+                        <span class="news-importance">⭐⭐</span>
+                        
+                    </div>
+                    
+                    <p class="news-summary">AbbVie reported mixed efficacy signals from a mid-stage study of its experimental psychedelic depression drug bretisilocin</p>
+                    
+                    <a href="https://www.statnews.com/pharmalot/2026/12/02/abbvie-psychedelic-mixed-results-capricor-challenges-fda/?utm_campaign=rss" target="_blank" rel="noopener" class="news-link">阅读原文</a>
+                </article>
+                
+                <article class="news-card" data-date="2026-12-08">
+                    <h3>
+                        <span class="lang-flag">🇺🇸</span>
+                        STAT+: Cytokinetics expands reach of heart drug with international marketing pact
+                    </h3>
+                    <div class="news-meta">
+                        <span class="news-source">STAT News - Pharma</span>
+                        <span class="news-date">2026-12-08 14:42</span>
+                        
+                        <span class="news-importance">⭐</span>
+                        
+                    </div>
+                    
+                    <p class="news-summary">Cytokinetics announced a new partnership with Medison aimed at expanding sales of its heart drug Myqorzo beyond the U.S., Europe, China, and Japan.</p>
+                    
+                    <a href="https://www.statnews.com/2026/12/08/biotech-news-cytokinetics-expands-reach-of-heart-drug/?utm_campaign=rss" target="_blank" rel="noopener" class="news-link">阅读原文</a>
+                </article>
+                
+                <article class="news-card" data-date="2026-12-07">
+                    <h3>
+                        <span class="lang-flag">🇺🇸</span>
+                        STAT+: Inside Ro and Weight Watchers, race for profits is putting patients at risk, clinicians say
+                    </h3>
+                    <div class="news-meta">
+                        <span class="news-source">STAT News - Pharma</span>
+                        <span class="news-date">2026-12-07 09:30</span>
+                        
+                        <span class="news-importance">⭐</span>
+                        
+                    </div>
+                    
+                    <p class="news-summary">Two of the most well-known GLP-1 telehealth companies have been cutting costs and loosening clinical standards, current and former clinicians say.</p>
+                    
+                    <a href="https://www.statnews.com/2026/12/07/inside-ro-weight-watchers-glp1-profits-vs-patient-care/?utm_campaign=rss" target="_blank" rel="noopener" class="news-link">阅读原文</a>
+                </article>
+                
+                <article class="news-card" data-date="2026-12-03">
+                    <h3>
+                        <span class="lang-flag">🇺🇸</span>
+                        STAT+: GSK tests Shingrix in heart attack, stroke trial
+                    </h3>
+                    <div class="news-meta">
+                        <span class="news-source">STAT News - Pharma</span>
+                        <span class="news-date">2026-12-03 13:15</span>
+                        
+                        <span class="news-importance">⭐</span>
+                        
+                    </div>
+                    
+                    <p class="news-summary">GSK said that it had started a Phase 3 study testing whether its blockbuster shingles vaccine Shingrix can also reduce the risk of heart attack and stroke.</p>
+                    
+                    <a href="https://www.statnews.com/2026/12/03/biotech-news-gsk-tests-shingrix-in-heart-attack-stroke-trial/?utm_campaign=rss" target="_blank" rel="noopener" class="news-link">阅读原文</a>
+                </article>
+                
+                <article class="news-card" data-date="2026-12-08">
+                    <h3>
+                        <span class="lang-flag">🇺🇸</span>
+                        STAT+: The U.K. struck a drug pricing deal with the U.S. One European country thinks it was a lousy one
+                    </h3>
+                    <div class="news-meta">
+                        <span class="news-source">STAT News - Pharma</span>
+                        <span class="news-date">2026-12-08 20:14</span>
+                        
+                    </div>
+                    
+                    <p class="news-summary">Why Sweden thinks the U.K.&#39;s deal on drug prices with the U.S. could backfire.</p>
+                    
+                    <a href="https://www.statnews.com/pharmalot/2026/12/08/swedish-agency-different-approach-than-uk-trump-mfn-policy-assessing-drugs/?utm_campaign=rss" target="_blank" rel="noopener" class="news-link">阅读原文</a>
+                </article>
+                
+                <article class="news-card" data-date="2026-12-08">
+                    <h3>
+                        <span class="lang-flag">🇺🇸</span>
+                        STAT+: Wyden memo lays out health care goals and cautions against compromising with GOP
+                    </h3>
+                    <div class="news-meta">
+                        <span class="news-source">STAT News - Pharma</span>
+                        <span class="news-date">2026-12-08 18:29</span>
+                        
+                    </div>
+                    
+                    <p class="news-summary">Oregon Sen. Ron Wyden wants Democrats to lower drug costs, restore ACA subsidies and expand Medicare benefits.</p>
+                    
+                    <a href="https://www.statnews.com/2026/12/08/democrats-health-care-ron-wyden-memo-drug-prices-aca-subsidies-medicare/?utm_campaign=rss" target="_blank" rel="noopener" class="news-link">阅读原文</a>
+                </article>
+                
+                <article class="news-card" data-date="2026-12-08">
+                    <h3>
+                        <span class="lang-flag">🇺🇸</span>
+                        STAT+: How a MAHA nonprofit got $1 million from the rural hospital fund
+                    </h3>
+                    <div class="news-meta">
+                        <span class="news-source">STAT News - Pharma</span>
+                        <span class="news-date">2026-12-08 17:08</span>
+                        
+                    </div>
+                    
+                    <p class="news-summary">Congress is racing to avoid a shutdown, and how a little-known MAHA nonprofit got a piece of the rural health fund.</p>
+                    
+                    <a href="https://www.statnews.com/2026/12/08/congress-deal-to-avoid-shutdown-maha-nonprofit-dc-diagnosis/?utm_campaign=rss" target="_blank" rel="noopener" class="news-link">阅读原文</a>
+                </article>
+                
+                <article class="news-card" data-date="2026-12-08">
+                    <h3>
+                        <span class="lang-flag">🇺🇸</span>
+                        STAT+: Pharmalittle: We’re reading about U.S. biotech restrictions in China, a Lilly obesity pill, and more
+                    </h3>
+                    <div class="news-meta">
+                        <span class="news-source">STAT News - Pharma</span>
+                        <span class="news-date">2026-12-08 14:41</span>
+                        
+                    </div>
+                    
+                    <p class="news-summary">Eli Lilly is advancing a monthly weight loss drug into pivotal studies as it focuses on developing obesity treatments with longer-lasting effects</p>
+                    
+                    <a href="https://www.statnews.com/pharmalot/2026/12/08/us-china-biotech-restrictions-lilly-obesity-pill/?utm_campaign=rss" target="_blank" rel="noopener" class="news-link">阅读原文</a>
+                </article>
+                
+                <article class="news-card" data-date="2026-12-07">
+                    <h3>
+                        <span class="lang-flag">🇺🇸</span>
+                        STAT+: Lilly’s triple-G drug beats Zepbound head-to-head
+                    </h3>
+                    <div class="news-meta">
+                        <span class="news-source">STAT News - Pharma</span>
+                        <span class="news-date">2026-12-07 15:07</span>
+                        
+                    </div>
+                    
+                    <p class="news-summary">Eli Lilly shared that its next-gen obesity drug retatrutide led to more weight loss in a head-to-head trial against its blockbuster Zepbound.</p>
+                    
+                    <a href="https://www.statnews.com/2026/12/07/biotech-news-lilly-triple-g-drug-beats-zepbound-head-to-head/?utm_campaign=rss" target="_blank" rel="noopener" class="news-link">阅读原文</a>
+                </article>
+                
+                <article class="news-card" data-date="2026-12-07">
+                    <h3>
+                        <span class="lang-flag">🇺🇸</span>
+                        STAT+: Pharmalittle: We’re reading about Sanofi ‘lagging,’ GLP-1 telehealth firms cutting corners, and more
+                    </h3>
+                    <div class="news-meta">
+                        <span class="news-source">STAT News - Pharma</span>
+                        <span class="news-date">2026-12-07 14:00</span>
+                        
+                    </div>
+                    
+                    <p class="news-summary">Sanofi is &#34;lagging,” according to Paulo Fontoura, who took over R&amp;#038;D operations three months ago</p>
+                    
+                    <a href="https://www.statnews.com/pharmalot/2026/12/07/sanofi-is-lagging-glp1-telehealth-firms-cutting-corners/?utm_campaign=rss" target="_blank" rel="noopener" class="news-link">阅读原文</a>
+                </article>
+                
+                <article class="news-card" data-date="2026-12-07">
+                    <h3>
+                        <span class="lang-flag">🇺🇸</span>
+                        STAT+: Sanofi races to reinvent itself — and win back investor confidence — as patent cliff looms
+                    </h3>
+                    <div class="news-meta">
+                        <span class="news-source">STAT News - Pharma</span>
+                        <span class="news-date">2026-12-07 09:30</span>
+                        
+                    </div>
+                    
+                    <p class="news-summary">Sanofi’s recent purchase of the biotech Insmed was a sign that the company, facing pressure to reinvent itself, means business.</p>
+                    
+                    <a href="https://www.statnews.com/2026/12/07/sanofi-research-development-chief-paulo-fontoura-interview/?utm_campaign=rss" target="_blank" rel="noopener" class="news-link">阅读原文</a>
+                </article>
+                
+                <article class="news-card" data-date="2026-12-04">
+                    <h3>
+                        <span class="lang-flag">🇺🇸</span>
+                        STAT+: Jazz reports promising data from $820 million rare epilepsy drug
+                    </h3>
+                    <div class="news-meta">
+                        <span class="news-source">STAT News - Pharma</span>
+                        <span class="news-date">2026-12-04 16:01</span>
+                        
+                    </div>
+                    
+                    <p class="news-summary">In a severe form of childhood epilepsy, every patient in a small trial saw at least a 50% reduction in seizure frequency.</p>
+                    
+                    <a href="https://www.statnews.com/2026/12/04/jazz-pharmaceuticals-kcnt1-epilepsy-drug-phase-1-trial-results/?utm_campaign=rss" target="_blank" rel="noopener" class="news-link">阅读原文</a>
+                </article>
+                
+                <article class="news-card" data-date="2026-12-04">
+                    <h3>
+                        <span class="lang-flag">🇺🇸</span>
+                        STAT+: Up and down the ladder: The latest comings and goings
+                    </h3>
+                    <div class="news-meta">
+                        <span class="news-source">STAT News - Pharma</span>
+                        <span class="news-date">2026-12-04 14:59</span>
+                        
+                    </div>
+                    
+                    <p class="news-summary">From new hires to departures, promotions and transfers, here are the latest comings and goings in the pharmaceutical industry.</p>
+                    
+                    <a href="https://www.statnews.com/pharmalot/2026/12/04/pharma-biotech-jobs-up-down-ladder-takeda-pfizer-merck-sanofi-bristol/?utm_campaign=rss" target="_blank" rel="noopener" class="news-link">阅读原文</a>
+                </article>
+                
+                <article class="news-card" data-date="2026-12-03">
+                    <h3>
+                        <span class="lang-flag">🇺🇸</span>
+                        STAT+: Pharma companies say R&amp;D spending justifies high drug prices. Shareholders are pressing to see the evidence
+                    </h3>
+                    <div class="news-meta">
+                        <span class="news-source">STAT News - Pharma</span>
+                        <span class="news-date">2026-12-03 19:38</span>
+                        
+                    </div>
+                    
+                    <p class="news-summary">A group of institutional investors has filed shareholder proposals asking some of the largest drugmakers to disclose how they determine R&amp;#38;D spending for newly launched medicines.</p>
+                    
+                    <a href="https://www.statnews.com/pharmalot/2026/12/03/pharma-companies-face-shareholder-proposals-to-disclose-rnd-spending-for-justifying-prices/?utm_campaign=rss" target="_blank" rel="noopener" class="news-link">阅读原文</a>
+                </article>
+                
+            </section>
+            
+            <section class="category">
+                <div class="category-header">
+                    <h2 class="category-title">新药研发</h2>
+                    <span class="category-title-en">Drug R&amp;D</span>
+                    <span class="category-count">10 条</span>
+                </div>
+
+                
+                <article class="news-card" data-date="2026-12-09">
+                    <h3>
+                        <span class="lang-flag">🇺🇸</span>
+                        Roche to acquire multiple sclerosis drugmaker Progentos in potentially billion-dollar-plus deal
+                    </h3>
+                    <div class="news-meta">
+                        <span class="news-source">BioPharma Dive</span>
+                        <span class="news-date">2026-12-09 12:18</span>
+                        
+                        <span class="news-importance">⭐⭐⭐⭐</span>
+                        
+                    </div>
+                    
+                    <p class="news-summary">The Progentos&amp;nbsp;deal, which could be worth up to $1.45 billion,&amp;nbsp;continues a trend of back-half-of-the-year acquisitions for Roche.</p>
+                    
+                    <a href="https://www.biopharmadive.com/news/roche-progentos-acquisition-deal-ms-biotech-drug/876781/" target="_blank" rel="noopener" class="news-link">阅读原文</a>
+                </article>
+                
+                <article class="news-card" data-date="2026-12-08">
+                    <h3>
+                        <span class="lang-flag">🇺🇸</span>
+                        FDA demands safeguards before approving Cogent drug for rare disease
+                    </h3>
+                    <div class="news-meta">
+                        <span class="news-source">BioPharma Dive</span>
+                        <span class="news-date">2026-12-08 13:32</span>
+                        
+                        <span class="news-importance">⭐⭐⭐⭐</span>
+                        
+                    </div>
+                    
+                    <p class="news-summary">The surprise requirement of monitoring for liver toxicity gave a rival Sanofi drug a potential competitive advantage and sent shares plunging by around 30%.&amp;nbsp;</p>
+                    
+                    <a href="https://www.biopharmadive.com/news/cogent-fda-rems-bezuclastinib-systemic-mastocytosis/876649/" target="_blank" rel="noopener" class="news-link">阅读原文</a>
+                </article>
+                
+                <article class="news-card" data-date="2026-12-08">
+                    <h3>
+                        <span class="lang-flag">🇺🇸</span>
+                        J&amp;J, with latest sales forecast, asks investors to think long-term
+                    </h3>
+                    <div class="news-meta">
+                        <span class="news-source">BioPharma Dive</span>
+                        <span class="news-date">2026-12-08 17:10</span>
+                        
+                        <span class="news-importance">⭐⭐</span>
+                        
+                    </div>
+                    
+                    <p class="news-summary">The pharma giant&amp;rsquo;s 2027 outlook fell short of expectations. But J&amp;amp;J projects faster growth afterwards, fueled by 17 medicines it believes can top $5 billion in annual sales.</p>
+                    
+                    <a href="https://www.biopharmadive.com/news/johnson-johnson-2027-pharmaceutical-sales-revenue-outlook/876666/" target="_blank" rel="noopener" class="news-link">阅读原文</a>
+                </article>
+                
+                <article class="news-card" data-date="2026-12-07">
+                    <h3>
+                        <span class="lang-flag">🇺🇸</span>
+                        AbbVie, Genmab’s plan to upend frontline lymphoma care delayed by data ‘discrepancy’
+                    </h3>
+                    <div class="news-meta">
+                        <span class="news-source">BioPharma Dive</span>
+                        <span class="news-date">2026-12-07 13:23</span>
+                        
+                        <span class="news-importance">⭐⭐</span>
+                        
+                    </div>
+                    
+                    <p class="news-summary">The FDA has called for an &amp;ldquo;independent assessment&amp;rdquo; of recent findings that suggested an Epkinly-based regimen could become a new treatment standard in a common blood cancer.&amp;nbsp;</p>
+                    
+                    <a href="https://www.biopharmadive.com/news/abbvie-genmab-fda-reassess-epkinly-lymphoma-data/876526/" target="_blank" rel="noopener" class="news-link">阅读原文</a>
+                </article>
+                
+                <article class="news-card" data-date="2026-12-09">
+                    <h3>
+                        <span class="lang-flag">🇺🇸</span>
+                        Targeting the ‘dark genome,’ Enara raises $117M for new cancer drugs
+                    </h3>
+                    <div class="news-meta">
+                        <span class="news-source">BioPharma Dive</span>
+                        <span class="news-date">2026-12-09 08:00</span>
+                        
+                    </div>
+                    
+                    <p class="news-summary">Enara is making bispecific T-cell engagers&amp;nbsp;&amp;mdash; en vogue among oncology drugmakers&amp;nbsp;&amp;mdash; that home in on previously undiscovered cancer targets.&amp;nbsp;</p>
+                    
+                    <a href="https://www.biopharmadive.com/news/enara-t-cell-engager-dark-genome-series-c/876701/" target="_blank" rel="noopener" class="news-link">阅读原文</a>
+                </article>
+                
+                <article class="news-card" data-date="2026-12-08">
+                    <h3>
+                        <span class="lang-flag">🇺🇸</span>
+                        Most seniors still don’t know about Medicare’s GLP-1 pilot, survey finds
+                    </h3>
+                    <div class="news-meta">
+                        <span class="news-source">BioPharma Dive</span>
+                        <span class="news-date">2026-12-08 14:01</span>
+                        
+                    </div>
+                    
+                    <p class="news-summary">Most seniors want Medicare to cover GLP-1s for weight loss. Yet, nearly three-quarters still don&amp;rsquo;t know Medicare launched a pilot this summer expanding affordable access.</p>
+                    
+                    <a href="https://www.biopharmadive.com/news/medicare-glp1-bridge-program-wegovy-zepbound-foundayo/876528/" target="_blank" rel="noopener" class="news-link">阅读原文</a>
+                </article>
+                
+                <article class="news-card" data-date="2026-12-08">
+                    <h3>
+                        <span class="lang-flag">🇺🇸</span>
+                        An immune drugmaker starts up to take an ‘ambitious moonshot’
+                    </h3>
+                    <div class="news-meta">
+                        <span class="news-source">BioPharma Dive</span>
+                        <span class="news-date">2026-12-08 11:00</span>
+                        
+                    </div>
+                    
+                    <p class="news-summary">Epana is using an AI-centric approach to unearth precise immune disease treatments with &amp;ldquo;curative&amp;rdquo; potential, rather than leaving patients on therapy for life.</p>
+                    
+                    <a href="https://www.biopharmadive.com/news/epana-immune-disease-precision-medicine-launch/876584/" target="_blank" rel="noopener" class="news-link">阅读原文</a>
+                </article>
+                
+                <article class="news-card" data-date="2026-12-07">
+                    <h3>
+                        <span class="lang-flag">🇺🇸</span>
+                        Ultragenyx’s founding CEO to depart, lead new gene therapy startup
+                    </h3>
+                    <div class="news-meta">
+                        <span class="news-source">BioPharma Dive</span>
+                        <span class="news-date">2026-12-07 17:17</span>
+                        
+                    </div>
+                    
+                    <p class="news-summary">Emil Kakkis, who led Ultragenyx&amp;rsquo;s rise from startup to a drugmaker with multiple marketed gene therapies, is stepping down after a particularly turbulent year for the company.&amp;nbsp;</p>
+                    
+                    <a href="https://www.biopharmadive.com/news/Ultragenyx-emil-kakkis-retire-amlogenyx-alzheimers-startup/876537/" target="_blank" rel="noopener" class="news-link">阅读原文</a>
+                </article>
+                
+                <article class="news-card" data-date="2026-12-07">
+                    <h3>
+                        <span class="lang-flag">🇺🇸</span>
+                        Lilly’s ‘triple-G’ obesity drug beats Zepbound in head-to-head trial
+                    </h3>
+                    <div class="news-meta">
+                        <span class="news-source">BioPharma Dive</span>
+                        <span class="news-date">2026-12-07 16:36</span>
+                        
+                    </div>
+                    
+                    <p class="news-summary">Expected to become a big seller, retatrutide helped study enrollees lose more than a quarter of their body weight, albeit at the cost of more side effects.</p>
+                    
+                    <a href="https://www.biopharmadive.com/news/lilly-retatrutide-zepbound-tirzepatide-head-to-head-results/876538/" target="_blank" rel="noopener" class="news-link">阅读原文</a>
+                </article>
+                
+                <article class="news-card" data-date="2026-12-07">
+                    <h3>
+                        <span class="lang-flag">🇺🇸</span>
+                        Adherence isn’t just a patient problem. It’s a design problem that can affect therapeutic outcomes.
+                    </h3>
+                    <div class="news-meta">
+                        <span class="news-source">BioPharma Dive</span>
+                        <span class="news-date">2026-12-07 10:00</span>
+                        
+                    </div>
+                    
+                    <p class="news-summary">Missed doses aren&#39;t always on the patient. Often the culprit is how the drug is designed.</p>
+                    
+                    <a href="https://www.biopharmadive.com/spons/adherence-isnt-just-a-patient-problem-its-a-design-problem-that-can-affe/875813/" target="_blank" rel="noopener" class="news-link">阅读原文</a>
+                </article>
+                
+            </section>
+            
+            <section class="category">
+                <div class="category-header">
+                    <h2 class="category-title">商业动态</h2>
+                    <span class="category-title-en">Business/M&amp;A</span>
+                    <span class="category-count">10 条</span>
+                </div>
+
+                
+                <article class="news-card" data-date="2026-12-03">
+                    <h3>
+                        <span class="lang-flag">🇺🇸</span>
+                        £39m funding boost for NHS clinical trials
+                    </h3>
+                    <div class="news-meta">
+                        <span class="news-source">Pharma Times</span>
+                        <span class="news-date">2026-12-03 10:52</span>
+                        
+                        <span class="news-importance">⭐⭐⭐</span>
+                        
+                    </div>
+                    
+                    <p class="news-summary">Investment targets research capacity across England</p>
+                    
+                    <a href="https://pharmatimes.com/news/39m-funding-boost-for-nhs-clinical-trials/" target="_blank" rel="noopener" class="news-link">阅读原文</a>
+                </article>
+                
+                <article class="news-card" data-date="2026-12-09">
+                    <h3>
+                        <span class="lang-flag">🇺🇸</span>
+                        Evogene expands University of Toronto cancer research partnership
+                    </h3>
+                    <div class="news-meta">
+                        <span class="news-source">Pharma Times</span>
+                        <span class="news-date">2026-12-09 10:45</span>
+                        
+                        <span class="news-importance">⭐⭐</span>
+                        
+                    </div>
+                    
+                    <p class="news-summary">Collaboration targets resistant breast cancer therapies</p>
+                    
+                    <a href="https://pharmatimes.com/news/evogene-expands-university-of-toronto-cancer-research-partnership/" target="_blank" rel="noopener" class="news-link">阅读原文</a>
+                </article>
+                
+                <article class="news-card" data-date="2026-12-08">
+                    <h3>
+                        <span class="lang-flag">🇺🇸</span>
+                        Lundbeck advances migraine antibody into phase 3
+                    </h3>
+                    <div class="news-meta">
+                        <span class="news-source">Pharma Times</span>
+                        <span class="news-date">2026-12-08 10:27</span>
+                        
+                        <span class="news-importance">⭐⭐</span>
+                        
+                    </div>
+                    
+                    <p class="news-summary">PACAP-targeting therapy enters pivotal clinical studies</p>
+                    
+                    <a href="https://pharmatimes.com/news/lundbeck-advances-migraine-antibody-into-phase-3/" target="_blank" rel="noopener" class="news-link">阅读原文</a>
+                </article>
+                
+                <article class="news-card" data-date="2026-12-03">
+                    <h3>
+                        <span class="lang-flag">🇺🇸</span>
+                        Alethio advances novel ET antibody programme
+                    </h3>
+                    <div class="news-meta">
+                        <span class="news-source">Pharma Times</span>
+                        <span class="news-date">2026-12-03 22:49</span>
+                        
+                        <span class="news-importance">⭐⭐</span>
+                        
+                    </div>
+                    
+                    <p class="news-summary">ASH spotlight for first-in-class candidate</p>
+                    
+                    <a href="https://pharmatimes.com/news/alethio-advances-novel-et-antibody-programme/" target="_blank" rel="noopener" class="news-link">阅读原文</a>
+                </article>
+                
+                <article class="news-card" data-date="2026-12-02">
+                    <h3>
+                        <span class="lang-flag">🇺🇸</span>
+                        Neuraxpharm seeks simpler BRIUMVI dosing approach
+                    </h3>
+                    <div class="news-meta">
+                        <span class="news-source">Pharma Times</span>
+                        <span class="news-date">2026-12-02 10:30</span>
+                        
+                        <span class="news-importance">⭐⭐</span>
+                        
+                    </div>
+                    
+                    <p class="news-summary">EMA reviews single-infusion RMS treatment option</p>
+                    
+                    <a href="https://pharmatimes.com/news/neuraxpharm-seeks-simpler-briumvi-dosing-approach/" target="_blank" rel="noopener" class="news-link">阅读原文</a>
+                </article>
+                
+                <article class="news-card" data-date="2026-12-09">
+                    <h3>
+                        <span class="lang-flag">🇺🇸</span>
+                        Phase 3 study meets primary endpoint in erosive GERD
+                    </h3>
+                    <div class="news-meta">
+                        <span class="news-source">Pharma Times</span>
+                        <span class="news-date">2026-12-09 10:40</span>
+                        
+                        <span class="news-importance">⭐</span>
+                        
+                    </div>
+                    
+                    <p class="news-summary">Linaprazan glurate shows superior healing rates</p>
+                    
+                    <a href="https://pharmatimes.com/news/phase-3-study-meets-primary-endpoint-in-erosive-gerd/" target="_blank" rel="noopener" class="news-link">阅读原文</a>
+                </article>
+                
+                <article class="news-card" data-date="2026-12-08">
+                    <h3>
+                        <span class="lang-flag">🇺🇸</span>
+                        Single-dose RNA therapy shows durable seizure reduction
+                    </h3>
+                    <div class="news-meta">
+                        <span class="news-source">Pharma Times</span>
+                        <span class="news-date">2026-12-08 10:25</span>
+                        
+                        <span class="news-importance">⭐</span>
+                        
+                    </div>
+                    
+                    <p class="news-summary">Preclinical epilepsy study supports development candidate</p>
+                    
+                    <a href="https://pharmatimes.com/news/single-dose-rna-therapy-shows-durable-seizure-reduction/" target="_blank" rel="noopener" class="news-link">阅读原文</a>
+                </article>
+                
+                <article class="news-card" data-date="2026-12-07">
+                    <h3>
+                        <span class="lang-flag">🇺🇸</span>
+                        DSMB backs continuation of BV100-B phase 3 trial
+                    </h3>
+                    <div class="news-meta">
+                        <span class="news-source">Pharma Times</span>
+                        <span class="news-date">2026-12-07 12:24</span>
+                        
+                        <span class="news-importance">⭐</span>
+                        
+                    </div>
+                    
+                    <p class="news-summary">Safety review supports ongoing patient enrolment</p>
+                    
+                    <a href="https://pharmatimes.com/news/dsmb-backs-continuation-of-bv100-b-phase-3-trial/" target="_blank" rel="noopener" class="news-link">阅读原文</a>
+                </article>
+                
+                <article class="news-card" data-date="2026-12-07">
+                    <h3>
+                        <span class="lang-flag">🇺🇸</span>
+                        Pepaxti safety analysis supports clinical use
+                    </h3>
+                    <div class="news-meta">
+                        <span class="news-source">Pharma Times</span>
+                        <span class="news-date">2026-12-07 12:20</span>
+                        
+                        <span class="news-importance">⭐</span>
+                        
+                    </div>
+                    
+                    <p class="news-summary">Published data reinforce benefit-risk profile</p>
+                    
+                    <a href="https://pharmatimes.com/news/pepaxti-safety-analysis-supports-clinical-use/" target="_blank" rel="noopener" class="news-link">阅读原文</a>
+                </article>
+                
+                <article class="news-card" data-date="2026-12-02">
+                    <h3>
+                        <span class="lang-flag">🇺🇸</span>
+                        Germany opens Pepaxti access for more patients
+                    </h3>
+                    <div class="news-meta">
+                        <span class="news-source">Pharma Times</span>
+                        <span class="news-date">2026-12-02 10:41</span>
+                        
+                    </div>
+                    
+                    <p class="news-summary">Third-line expansion boosts myeloma treatment availability</p>
+                    
+                    <a href="https://pharmatimes.com/news/germany-opens-pepaxti-access-for-more-patients/" target="_blank" rel="noopener" class="news-link">阅读原文</a>
+                </article>
+                
+            </section>
+            
+            <section class="category">
+                <div class="category-header">
+                    <h2 class="category-title">监管审批</h2>
+                    <span class="category-title-en">Regulatory</span>
+                    <span class="category-count">20 条</span>
+                </div>
+
+                
+                <article class="news-card" data-date="2026-12-08">
+                    <h3>
+                        <span class="lang-flag">🇺🇸</span>
+                        PDUFA VI Information Technology Goals and Progress
+                    </h3>
+                    <div class="news-meta">
+                        <span class="news-source">FDA News</span>
+                        <span class="news-date">2026-12-08 22:37</span>
+                        
+                        <span class="news-importance">⭐⭐</span>
+                        
+                    </div>
+                    
+                    <p class="news-summary">FDA is committed to achieve the long-term goal of improving the predictability and consistency of the electronic submission process (Section IV. B), and enhancing transparency and accountability of FDA information technology related activities (Section IV. C).</p>
+                    
+                    <a href="http://www.fda.gov/industry/prescription-drug-user-fee-amendments/pdufa-vi-information-technology-goals-and-progress" target="_blank" rel="noopener" class="news-link">阅读原文</a>
+                </article>
+                
+                <article class="news-card" data-date="2026-12-08">
+                    <h3>
+                        <span class="lang-flag">🇺🇸</span>
+                        FDA Drug Competition Action Plan
+                    </h3>
+                    <div class="news-meta">
+                        <span class="news-source">FDA News</span>
+                        <span class="news-date">2026-12-08 21:00</span>
+                        
+                        <span class="news-importance">⭐⭐</span>
+                        
+                    </div>
+                    
+                    <p class="news-summary">FDA&#39;s Drug Competition Action Plan (DCAP) encourages robust and timely market competition for generic drugs and helps bring greater efficiency and transparency to the generic drug review process, without sacrificing the scientific rigor underlying our generic drug program.</p>
+                    
+                    <a href="http://www.fda.gov/drugs/guidance-compliance-regulatory-information/fda-drug-competition-action-plan" target="_blank" rel="noopener" class="news-link">阅读原文</a>
+                </article>
+                
+                <article class="news-card" data-date="2026-12-08">
+                    <h3>
+                        <span class="lang-flag">🇺🇸</span>
+                        CelestaPro - 718613 - 11/03/2025
+                    </h3>
+                    <div class="news-meta">
+                        <span class="news-source">FDA News</span>
+                        <span class="news-date">2026-12-08 20:43</span>
+                        
+                        <span class="news-importance">⭐⭐</span>
+                        
+                    </div>
+                    
+                    <p class="news-summary">Unapproved New Drugs/Misbranded Botox</p>
+                    
+                    <a href="http://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/celestapro-718613-11032025" target="_blank" rel="noopener" class="news-link">阅读原文</a>
+                </article>
+                
+                <article class="news-card" data-date="2026-12-08">
+                    <h3>
+                        <span class="lang-flag">🇺🇸</span>
+                        Maypharm - 718717 - 11/03/2025
+                    </h3>
+                    <div class="news-meta">
+                        <span class="news-source">FDA News</span>
+                        <span class="news-date">2026-12-08 20:43</span>
+                        
+                        <span class="news-importance">⭐⭐</span>
+                        
+                    </div>
+                    
+                    <p class="news-summary">Unapproved New Drugs/Misbranded Botox</p>
+                    
+                    <a href="http://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/maypharm-718717-11032025" target="_blank" rel="noopener" class="news-link">阅读原文</a>
+                </article>
+                
+                <article class="news-card" data-date="2026-12-08">
+                    <h3>
+                        <span class="lang-flag">🇺🇸</span>
+                        Korean Aesthetic dba Korean Fillers - 718842 - 11/03/2025
+                    </h3>
+                    <div class="news-meta">
+                        <span class="news-source">FDA News</span>
+                        <span class="news-date">2026-12-08 20:43</span>
+                        
+                        <span class="news-importance">⭐⭐</span>
+                        
+                    </div>
+                    
+                    <p class="news-summary">Unapproved New Drugs/Misbranded Botox</p>
+                    
+                    <a href="http://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/korean-aesthetic-dba-korean-fillers-718842-11032025" target="_blank" rel="noopener" class="news-link">阅读原文</a>
+                </article>
+                
+                <article class="news-card" data-date="2026-12-08">
+                    <h3>
+                        <span class="lang-flag">🇺🇸</span>
+                        Estaderma - 718714 - 11/03/2025
+                    </h3>
+                    <div class="news-meta">
+                        <span class="news-source">FDA News</span>
+                        <span class="news-date">2026-12-08 20:43</span>
+                        
+                        <span class="news-importance">⭐⭐</span>
+                        
+                    </div>
+                    
+                    <p class="news-summary">Unapproved New Drugs/Misbranded Botox</p>
+                    
+                    <a href="http://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/estaderma-718714-11032025" target="_blank" rel="noopener" class="news-link">阅读原文</a>
+                </article>
+                
+                <article class="news-card" data-date="2026-12-08">
+                    <h3>
+                        <span class="lang-flag">🇺🇸</span>
+                        Dermacare dba Filler Outlet - 718715 - 11/03/2025
+                    </h3>
+                    <div class="news-meta">
+                        <span class="news-source">FDA News</span>
+                        <span class="news-date">2026-12-08 20:43</span>
+                        
+                        <span class="news-importance">⭐⭐</span>
+                        
+                    </div>
+                    
+                    <p class="news-summary">Unapproved New Drugs/Misbranded Botox</p>
+                    
+                    <a href="http://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/dermacare-dba-filler-outlet-718715-11032025" target="_blank" rel="noopener" class="news-link">阅读原文</a>
+                </article>
+                
+                <article class="news-card" data-date="2026-12-08">
+                    <h3>
+                        <span class="lang-flag">🇺🇸</span>
+                        Cosmenic - 718621 - 11/03/2025
+                    </h3>
+                    <div class="news-meta">
+                        <span class="news-source">FDA News</span>
+                        <span class="news-date">2026-12-08 20:43</span>
+                        
+                        <span class="news-importance">⭐⭐</span>
+                        
+                    </div>
+                    
+                    <p class="news-summary">Unapproved New Drugs/Misbranded Botox</p>
+                    
+                    <a href="http://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/cosmenic-718621-11032025" target="_blank" rel="noopener" class="news-link">阅读原文</a>
+                </article>
+                
+                <article class="news-card" data-date="2026-12-08">
+                    <h3>
+                        <span class="lang-flag">🇺🇸</span>
+                        Biosimilar Product Information
+                    </h3>
+                    <div class="news-meta">
+                        <span class="news-source">FDA News</span>
+                        <span class="news-date">2026-12-08 18:43</span>
+                        
+                        <span class="news-importance">⭐⭐</span>
+                        
+                    </div>
+                    
+                    <p class="news-summary">This page includes a chart of the approved biosimilar and interchangeable products. The approval of biosimilar products can improve access to care for patients by increasing the number of medication options and potentially lower costs.</p>
+                    
+                    <a href="http://www.fda.gov/drugs/biosimilars/biosimilar-product-information" target="_blank" rel="noopener" class="news-link">阅读原文</a>
+                </article>
+                
+                <article class="news-card" data-date="2026-12-08">
+                    <h3>
+                        <span class="lang-flag">🇺🇸</span>
+                        C3TI Compass (Knowledge Repository)
+                    </h3>
+                    <div class="news-meta">
+                        <span class="news-source">FDA News</span>
+                        <span class="news-date">2026-12-08 18:32</span>
+                        
+                        <span class="news-importance">⭐</span>
+                        
+                    </div>
+                    
+                    <p class="news-summary">Centralized knowledge repository for clinical trial innovation</p>
+                    
+                    <a href="http://www.fda.gov/about-fda/cder-center-clinical-trial-innovation-c3ti/c3ti-compass-knowledge-repository" target="_blank" rel="noopener" class="news-link">阅读原文</a>
+                </article>
+                
+                <article class="news-card" data-date="2026-12-08">
+                    <h3>
+                        <span class="lang-flag">🇺🇸</span>
+                        Facilitating Collaboration Across CDER
+                    </h3>
+                    <div class="news-meta">
+                        <span class="news-source">FDA News</span>
+                        <span class="news-date">2026-12-08 18:28</span>
+                        
+                        <span class="news-importance">⭐</span>
+                        
+                    </div>
+                    
+                    <p class="news-summary">C3TI facilitates collaboration across CDER through multi-channel engagement and a network of champions.</p>
+                    
+                    <a href="http://www.fda.gov/about-fda/cder-center-clinical-trial-innovation-c3ti/facilitating-collaboration-across-cder" target="_blank" rel="noopener" class="news-link">阅读原文</a>
+                </article>
+                
+                <article class="news-card" data-date="2026-12-08">
+                    <h3>
+                        <span class="lang-flag">🇺🇸</span>
+                        Study Data Standards Resources
+                    </h3>
+                    <div class="news-meta">
+                        <span class="news-source">FDA News</span>
+                        <span class="news-date">2026-12-08 22:34</span>
+                        
+                    </div>
+                    
+                    <p class="news-summary">Study Data Standards Resources</p>
+                    
+                    <a href="http://www.fda.gov/industry/fda-data-standards-advisory-board/study-data-standards-resources" target="_blank" rel="noopener" class="news-link">阅读原文</a>
+                </article>
+                
+                <article class="news-card" data-date="2026-12-08">
+                    <h3>
+                        <span class="lang-flag">🇺🇸</span>
+                        Data Standards Catalog
+                    </h3>
+                    <div class="news-meta">
+                        <span class="news-source">FDA News</span>
+                        <span class="news-date">2026-12-08 22:31</span>
+                        
+                    </div>
+                    
+                    <p class="news-summary">Data Standards Catalog</p>
+                    
+                    <a href="http://www.fda.gov/regulatory-information/search-fda-guidance-documents/data-standards-catalog" target="_blank" rel="noopener" class="news-link">阅读原文</a>
+                </article>
+                
+                <article class="news-card" data-date="2026-12-08">
+                    <h3>
+                        <span class="lang-flag">🇺🇸</span>
+                        Eurosirel S.P.A - 690733 - 01/26/2026
+                    </h3>
+                    <div class="news-meta">
+                        <span class="news-source">FDA News</span>
+                        <span class="news-date">2026-12-08 20:43</span>
+                        
+                    </div>
+                    
+                    <p class="news-summary">CGMP/Finished Pharmaceuticals/Adulterated</p>
+                    
+                    <a href="http://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/eurosirel-spa-690733-01262026" target="_blank" rel="noopener" class="news-link">阅读原文</a>
+                </article>
+                
+                <article class="news-card" data-date="2026-12-08">
+                    <h3>
+                        <span class="lang-flag">🇺🇸</span>
+                        Walgreen Company - 662158 - 12/19/2025
+                    </h3>
+                    <div class="news-meta">
+                        <span class="news-source">FDA News</span>
+                        <span class="news-date">2026-12-08 20:43</span>
+                        
+                    </div>
+                    
+                    <p class="news-summary">Failure to Register and List</p>
+                    
+                    <a href="http://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/walgreen-company-662158-12192025" target="_blank" rel="noopener" class="news-link">阅读原文</a>
+                </article>
+                
+                <article class="news-card" data-date="2026-12-08">
+                    <h3>
+                        <span class="lang-flag">🇺🇸</span>
+                        Zydus Lifesciences Limited - 685224 - 12/09/2025
+                    </h3>
+                    <div class="news-meta">
+                        <span class="news-source">FDA News</span>
+                        <span class="news-date">2026-12-08 20:43</span>
+                        
+                    </div>
+                    
+                    <p class="news-summary">CGMP/Finished Pharmaceuticals/Adulterated</p>
+                    
+                    <a href="http://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/zydus-lifesciences-limited-685224-12092025" target="_blank" rel="noopener" class="news-link">阅读原文</a>
+                </article>
+                
+                <article class="news-card" data-date="2026-12-08">
+                    <h3>
+                        <span class="lang-flag">🇺🇸</span>
+                        Apitoria Pharma Private Limited Unit 1 - 618091 - 11/13/2025
+                    </h3>
+                    <div class="news-meta">
+                        <span class="news-source">FDA News</span>
+                        <span class="news-date">2026-12-08 20:43</span>
+                        
+                    </div>
+                    
+                    <p class="news-summary">CGMP/Active Pharmaceutical Ingredient (API)/Adulterated</p>
+                    
+                    <a href="http://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/apitoria-pharma-private-limited-unit-1-618091-11132025" target="_blank" rel="noopener" class="news-link">阅读原文</a>
+                </article>
+                
+                <article class="news-card" data-date="2026-12-08">
+                    <h3>
+                        <span class="lang-flag">🇺🇸</span>
+                        Konrad Rejdak, MD, PhD - 671405 - 05/01/2025
+                    </h3>
+                    <div class="news-meta">
+                        <span class="news-source">FDA News</span>
+                        <span class="news-date">2026-12-08 20:43</span>
+                        
+                    </div>
+                    
+                    <p class="news-summary">Bioresearch Monitoring Program/IRB</p>
+                    
+                    <a href="http://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/konrad-rejdak-md-phd-671405-05012025" target="_blank" rel="noopener" class="news-link">阅读原文</a>
+                </article>
+                
+                <article class="news-card" data-date="2026-12-08">
+                    <h3>
+                        <span class="lang-flag">🇺🇸</span>
+                        Natco Pharma Limited - 672564 - 09/25/2025
+                    </h3>
+                    <div class="news-meta">
+                        <span class="news-source">FDA News</span>
+                        <span class="news-date">2026-12-08 20:43</span>
+                        
+                    </div>
+                    
+                    <p class="news-summary">CGMP/Finished Pharmaceuticals/Adulterated</p>
+                    
+                    <a href="http://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/natco-pharma-limited-672564-09252025" target="_blank" rel="noopener" class="news-link">阅读原文</a>
+                </article>
+                
+                <article class="news-card" data-date="2026-12-08">
+                    <h3>
+                        <span class="lang-flag">🇺🇸</span>
+                        Bioresearch Monitoring Information System (BMIS)
+                    </h3>
+                    <div class="news-meta">
+                        <span class="news-source">FDA News</span>
+                        <span class="news-date">2026-12-08 16:56</span>
+                        
+                    </div>
+                    
+                    <p class="news-summary">Bioresearch Monitoring Information System (BMIS) background page with download file.</p>
+                    
+                    <a href="http://www.fda.gov/drugs/drug-approvals-and-databases/bioresearch-monitoring-information-system-bmis" target="_blank" rel="noopener" class="news-link">阅读原文</a>
+                </article>
+                
+            </section>
+            
+        </main>
+
+        <footer>
+            <p>Generated by <strong>Pharma Daily</strong> - 制药资讯聚合系统</p>
+            <p>2026-12-09 14:13</p>
+        </footer>
+    </div>
+
+    <script>
+    (function() {
+        // ========== Theme Switcher ==========
+        const themeBtns = document.querySelectorAll('.theme-btn');
+        const savedTheme = localStorage.getItem('pharma-daily-theme') || 'minimal';
+
+        function setTheme(theme) {
+            document.body.setAttribute('data-theme', theme);
+            themeBtns.forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('data-theme') === theme);
+            });
+            localStorage.setItem('pharma-daily-theme', theme);
+        }
+
+        // Apply saved theme on load
+        setTheme(savedTheme);
+
+        themeBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                setTheme(this.getAttribute('data-theme'));
+            });
+        });
+
+        // ========== Date Filter ==========
+        const filterBtns = document.querySelectorAll('.date-btn');
+        const newsCards = document.querySelectorAll('.news-card');
+        const filterCount = document.getElementById('filterCount');
+        const categories = document.querySelectorAll('.category');
+
+        function updateFilter(selectedDate) {
+            let visibleCount = 0;
+
+            newsCards.forEach(card => {
+                const cardDate = card.getAttribute('data-date');
+                if (selectedDate === 'all' || cardDate === selectedDate) {
+                    card.classList.remove('hidden');
+                    visibleCount++;
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+
+            // Hide empty categories
+            categories.forEach(category => {
+                const visibleCards = category.querySelectorAll('.news-card:not(.hidden)');
+                category.style.display = visibleCards.length > 0 ? 'block' : 'none';
+
+                // Update category count
+                const countSpan = category.querySelector('.category-count');
+                if (countSpan) {
+                    countSpan.textContent = visibleCards.length + ' 条';
+                }
+            });
+
+            // Update filter count display
+            if (selectedDate === 'all') {
+                filterCount.textContent = '';
+            } else {
+                filterCount.textContent = `显示 ${visibleCount} 条新闻`;
+            }
+        }
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                updateFilter(this.getAttribute('data-filter'));
+            });
+        });
+    })();
+    </script>
+</body>
+</html>
