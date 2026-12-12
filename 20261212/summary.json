@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-12",
+  "generated_at": "2026-12-12T16:28:33.609009",
+  "theme": "minimal",
+  "total_items": 58,
+  "files": {
+    "markdown": "docs/20261212/daily.md",
+    "html": "docs/20261212/index.html",
+    "directory": "docs/20261212"
+  },
+  "analysis": {
+    "overview": "2026-12-12 共获取 58 条制药行业新闻，涵盖 4 个类别。",
+    "top_news": [
+      {
+        "index": 1,
+        "title": "FDA Approves First Treatment for Primary Pyruvate Dehydrogenase Complex Deficiency",
+        "importance": 5,
+        "reason": "来自 FDA News",
+        "category": "监管审批"
+      },
+      {
+        "index": 2,
+        "title": "This week in charts: the year in biotech M&A and IPOs",
+        "importance": 4,
+        "reason": "来自 BioPharma Dive",
+        "category": "新药研发"
+      },
+      {
+        "index": 3,
+        "title": "Roche to acquire multiple sclerosis drugmaker Progentos in potentially billion-dollar-plus deal",
+        "importance": 4,
+        "reason": "来自 BioPharma Dive",
+        "category": "新药研发"
+      },
+      {
+        "index": 4,
+        "title": "Oncology (Cancer)/Hematologic Malignancies Approval Notifications",
+        "importance": 4,
+        "reason": "来自 FDA News",
+        "category": "监管审批"
+      },
+      {
+        "index": 5,
+        "title": "FDA approves two additional multiple myeloma indications for talquetamab-tgvs",
+        "importance": 4,
+        "reason": "来自 FDA News",
+        "category": "监管审批"
+      }
+    ],
+    "category_summary": {
+      "监管审批": "共 20 条新闻",
+      "新药研发": "共 10 条新闻",
+      "综合": "共 20 条新闻",
+      "商业动态": "共 8 条新闻"
+    },
+    "tomorrow_watch": "请关注各类临床试验数据更新和监管审批进展。"
+  }
+}
